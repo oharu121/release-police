@@ -4,12 +4,12 @@ import { exit } from 'process';
 /**
  * Handle cancellation from clack prompts
  */
-export function handleCancel<T>(value: T | symbol, message = 'Operation cancelled'): T {
+export function handleCancel<T>(value: T, message = 'Operation cancelled'): Exclude<T, symbol> {
   if (clack.isCancel(value)) {
     clack.cancel(message);
     exit(0);
   }
-  return value as T;
+  return value as Exclude<T, symbol>;
 }
 
 /**
